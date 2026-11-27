@@ -46,6 +46,7 @@ just info
 | **Export output** | `_exported/` | Generated platform-specific output (medium/, substack/, hn/, twitter/) |
 | **Published posts** | `_posts/` | Jekyll collection — raw Markdown with front-matter |
 | **Works in progress** | `_drafts/` | Excluded from Jekyll build and export pipeline |
+| **Inbound captures** | `docs/` | Fetched sources — articles, papers, transcripts. Deliberately unregistered; see `docs/README.md` |
 | **Internal process** | `briefs/`, `debriefs/`, `decisions/`, `playbooks/` | Not published to GitHub Pages |
 | **GitHub Pages** | `.github/workflows/deploy.yml` | CI/CD: Jekyll → pjsvis.github.io/blog-posts on push to main |
 
