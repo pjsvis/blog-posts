@@ -162,6 +162,35 @@ After the first draft, apply these cuts:
 
 Cut ruthlessly. The TL;DR already told the reader everything — the content is for those who want the full reasoning path.
 
+### Step 6b: The Two Prose Tests
+
+Step 6 cuts at paragraph scale. These cut at sentence scale, and they are **questions**, not constraints — none of them can be linted, because the repair for a bad opening is a rewritten sentence, not a deleted word.
+
+**Test 1 — The open referent.** For any sentence that opens by deferring — "they say", "it's important to note", "as we all know", "the dictionary defines", "I think" — name the referent. Nameable: cite it. Not nameable: delete the deferral and own the claim.
+
+The value is not the deletion. It is the substitution: the sentence ends up either cited or owned, and those are the only two states a claim can be in.
+
+**Test 2 — The unearned word.** Delete the first word or phrase. Re-read. If the meaning is unchanged, it was buying nothing. The Watt test, at word scale.
+
+**Test 3 — The stop condition on both.** Before cutting, ask whether the phrase carries *manner* or *information*:
+
+| Sentence | Carries | Verdict |
+|----------|---------|---------|
+| "It is structural." | information — anaphoric "it"; the copula is the claim | keep |
+| "There is no thermodynamic fairy." | information — the claim *is* the absence | keep |
+| "It was almost noon." | neither — no referent, weather and time | rewrite |
+| "Nervously, his hands trembled." | manner — the verb cannot carry it | show it, or cut it |
+
+A test with no stop condition is how a style guide becomes a barnacle: the rule outlives the reason, and starts deleting the right answer.
+
+**Prior art, and three refusals.** The nine sentence openers catalogued in *The 9 Worst Ways to Begin a Sentence, According to a Professional Editor* (Maria Cassano, 2026-11-21) are the examples behind tests 1 and 2. Three of its rules are refused here, each on its control:
+
+- **"Drop It was…"** — cannot tell an anaphoric "it" from a dummy one. *Consistency is not aesthetic. It is structural.* is the house's best move, not its error.
+- **"Drop There was/were…"** — a negative existential asserts an absence, and the "dummy" subject is doing the work. *There is no thermodynamic fairy* has no subject to lead with; the repair is worse than the fault.
+- **"Start with a personal anecdote instead"** — contradicts the no-throat-clearing rule above. Her reader arrives cold at sentence one; ours arrives at the TL;DR.
+
+Six of the nine openers appear zero times in the 21 published posts (17,120 words). The mechanical rules buy drift protection, not correction.
+
 ---
 
 ## The Through Line Template
