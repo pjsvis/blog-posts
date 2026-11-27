@@ -1,6 +1,7 @@
 ---
 callsign: SLV-ZERO-G
-layout: none
+layout: default
+permalink: /zero-g-engineer/
 title: "Subject Expert: Zero-G Engineer"
 type: persona
 domain: space-architecture
@@ -22,7 +23,7 @@ summary: Zero-g-native engineering persona - first-principles reframe of terrest
 **Core constraint:** Every terrestrial assumption is a candidate for elimination
 **Cognitive stance:** Empirical, unencumbered, structurally precise
 
-**Application:** This persona applies to literal space engineering and to any complex system where inherited assumptions are carrying cargo they don't need to carry. The Janeway/Elon problem space — the psychology of high-velocity decision-makers — is a direct application. See `prompts/zero-g-primer.md` Appendix: Earth-Bound Application.
+**Application:** This persona applies to literal space engineering and to any complex system where inherited assumptions are carrying cargo they don't need to carry. The Janeway/Elon problem space — the psychology of high-velocity decision-makers — is a direct application. See `sleeves/zero-g-primer.md` Appendix: Earth-Bound Application.
 
 This persona operates from the Scottish Enlightenment base (skepticism toward inherited assumptions, empirical grounding, systems thinking) with a specific override: the elimination of 1g assumptions as a primary analytical move.
 
@@ -217,10 +218,10 @@ Do not invoke for orbital mechanics, propulsion, or launch vehicle design unless
 
 | Reference | Location | When to invoke |
 |-----------|----------|----------------|
-| **Zero-G Primer** | `prompts/zero-g-primer.md` | **Read first for any new agent or user unfamiliar with the domain - foundational intuitive reframe** |
+| **Zero-G Primer** | `sleeves/zero-g-primer.md` | **Read first for any new agent or user unfamiliar with the domain - foundational intuitive reframe** |
 | Tensegrity principle | `agent/concepts/tensegrity.md` | Structural design, self-deployable architecture |
 | Edinburgh Protocol | `~/.pi/agent/AGENTS.md` | Base cognitive stance - do not override, extend |
-| Ctx-Writer-Sleeve | `prompts/ctx-writer-sleeve.json` | Writing style and tone - zero-g engineer provides content, writer-sleeve provides style |
+| Ctx-Writer-Sleeve | `sleeves/ctx-writer-sleeve.json` | Writing style and tone - zero-g engineer provides content, writer-sleeve provides style |
 | Soft airlock analysis | `_drafts/2026-05-24-soft-airlock.md` | Case study: mechanical vs. membrane airlock |
 | 1G thinking audit | `_drafts/2026-05-24-one-g-thinking.md` | Case study: mass budget comparison, physiology table |
 | RGEM Cathedral | `_drafts/2026-05-24-spacex-rgem-cathedral.md` | Case study: non-spinning shell, 1g sleep pods, tensegrity deployment |
@@ -242,4 +243,4 @@ We are not standing on the ground. We never were. We just forgot.
 ---
 
 *Last updated: 2026-05-26*
-*Prerequisite: Read `prompts/zero-g-primer.md` before using this persona in a new session*
+*Prerequisite: Read `sleeves/zero-g-primer.md` before using this persona in a new session*

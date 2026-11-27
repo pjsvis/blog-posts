@@ -209,7 +209,7 @@ The scope is vast. The constraint is precise. The body needs anchors, not floors
 ---
 
 *Last updated: 2026-05-26*
-*See also: `prompts/zero-g-engineer.md` — persona template for applying this knowledge*
+*See also: `../zero-g-engineer.md` — persona template for applying this knowledge*
 ---
 
 ## Appendix: Earth-Bound Application

@@ -43,7 +43,7 @@ exactly why it is listed rather than hidden.
 Prepend the sleeve to your context when working in its domain:
 
 ```
-[Read sleeves/zero-g-engineer.md and apply its cognitive stance to this problem]
+[Read ../zero-g-engineer.md and apply its cognitive stance to this problem]
 ```
 
 ### Combined invocation
@@ -51,9 +51,21 @@ Prepend the sleeve to your context when working in its domain:
 Sleeves stack — domain plus register, in that order:
 
 ```
-[Read sleeves/zero-g-engineer.md for the domain, then
+[Read ../zero-g-engineer.md for the domain, then
  sleeves/ctx-writer-sleeve.json for the register]
 ```
+
+## Published sleeves live at the root, not here
+
+A sleeve that is meant to be read online is a **page**, and pages live at the site root
+with `layout: default` and a `permalink` — because this directory is excluded from the
+build, deny-by-default, and a second copy in here would be the copy that drifts.
+`../zero-g-engineer.md` is the worked example: the full constraint stack, published at
+`https://pjsvis.github.io/blog-posts/zero-g-engineer/` and linked from the posts that
+argue with it.
+
+So the registry lists the *internal* sleeves. A published one leaves the tier — its row
+goes, and the pointer back lives in the prose, not in a duplicate file.
 
 ## What belongs
 

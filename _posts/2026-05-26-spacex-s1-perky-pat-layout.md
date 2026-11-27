@@ -55,7 +55,7 @@ Subsequent posts will examine incentive structures (lightly), then architectural
 
 To engage directly: consider adopting a **Zero-G Engineer** perspective. This is a first-principles reframe that treats every terrestrial assumption ("we need a floor," "humans must stand to work") as cargo to be evaluated for mass cost and necessity. It draws from tensegrity structures, human fascial mechanics, and the recognition that mass is the primary currency in space.
 
-You can invoke this persona with any capable AI. Ask it to review designs, daily routines, or mission architectures through the protocol: identify 1g assumptions, quantify their cost, propose freefall-native alternatives. The persona is a stack of constraints; the method it runs on is [the Edinburgh Protocol](https://pjsvis.github.io/blog-posts/edinburgh-protocol/).
+You can invoke this persona with any capable AI. Ask it to review designs, daily routines, or mission architectures through the protocol: identify 1g assumptions, quantify their cost, propose freefall-native alternatives. The persona — the full constraint stack — is published as [The Zero-G Engineer](https://pjsvis.github.io/blog-posts/zero-g-engineer/), and the method it runs on is [the Edinburgh Protocol](https://pjsvis.github.io/blog-posts/edinburgh-protocol/).
 
 The goal is not to fault the map-makers. It is to improve the territory—better steam engines, clearer contracts, more functional colonists. That is the Scottish Enlightenment method applied to the Earth-Mars corridor.
 
