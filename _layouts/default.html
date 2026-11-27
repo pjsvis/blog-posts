@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ page.title }} | {{ site.title }}</title>
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/style.css">
+  <!-- There is no favicon file. Declaring the empty data URI stops the browser
+       making its implicit GET /favicon.ico, which 404s on every page load. -->
+  <link rel="icon" href="data:,">
 </head>
 <body>
   <header>
