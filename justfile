@@ -20,7 +20,7 @@ check:
   @echo "=== Front-matter validation ==="
   @sh scripts/check-posts.sh
   @echo "=== Registry sync ==="
-  @bun scripts/reg-sync.ts --all || true
+  @bun scripts/reg-sync.ts --all
   @echo "Check complete."
 
 # Export all posts to distribution channels

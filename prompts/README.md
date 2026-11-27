@@ -8,13 +8,18 @@ Unlike playbooks (which describe *process*), prompts describe *persona* — the 
 
 ## Registry
 
-| File | Type | Domain | Status | Summary |
-|------|------|--------|--------|---------|
-| `zero-g-engineer.md` | persona | space-architecture | active | Zero-g-native first-principles reframe of 1g assumptions |
-| `zero-g-primer.md` | primer | space-architecture | active | Foundational primer — floor optionality, mass as currency, human tensegrity, habitat taxonomy |
-| `ctx-writer-sleeve.json` | persona | writing-style | active | Grounded, sharp writing style — deductive minimalism |
+The index is the listing: `prompts/INDEX.jsonl`, derived from these files by `reg-sync`
+and gated by `just check`. `prompts/index.md` is its rendered export. Do not grow a table
+here — a hand-kept second copy of a generated index is the copy nobody checks.
 
-Run `bun scripts/reg-list.ts prompts` for a machine-readable listing.
+```bash
+just reg-prompts                    # human-readable listing
+bun scripts/reg-sync.ts prompts     # drift check
+```
+
+A prompt's `type`, `domain` and `date` live in the file itself — frontmatter for markdown,
+keys for JSON — and the index row is derived from them. To register a new prompt, add the
+file and run `bun scripts/reg-sync.ts prompts --fix`; do not hand-write a row.
 
 ---
 

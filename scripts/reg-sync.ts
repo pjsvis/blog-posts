@@ -29,6 +29,11 @@ interface RegistryDef {
   /** OKF frontmatter `type` value and callsign prefix for this tier. */
   fmType: string;
   csPrefix: string;
+  /** File extensions this tier registers. Defaults to markdown only; a tier
+   *  that ships directives as JSON names them here. Non-markdown docs are
+   *  indexed but never frontmatter-migrated (a YAML fence in a .json file
+   *  is corruption, not migration). */
+  extensions?: string[];
   /** Resolution-only tier (ADR-052): archived work — the resolver
    *  reads it, the launcher's search channel never does. The drift
    *  test pins each list against its own consumer. */
@@ -44,6 +49,14 @@ export const REGISTRIES: Record<string, RegistryDef> = {
   debriefs: { dir: "debriefs", index: "INDEX.jsonl", defaultStatus: "done", exclude: ["index.md", "README.md"], fmType: "Debrief", csPrefix: "DBF" },
   decisions: { dir: "decisions", index: "INDEX.jsonl", defaultStatus: "Proposed", exclude: ["TEMPLATE.md", "index.md", "README.md"], fmType: "ADR", csPrefix: "ADR" },
   playbooks: { dir: "playbooks", index: "REGISTRY.jsonl", defaultStatus: "canonical", exclude: ["index.md", "README.md"], fmType: "Playbook", csPrefix: "PLY" },
+  // prompts: the persona tier. Its index dates to 2026-05-26 and reg-sync
+  // never read it, so it could drift unobserved — a registry no gate spans.
+  // The two `*-draft.md` files are named out: drafts of agent directives,
+  // not personas, pending a disposition. Naming them keeps the decision
+  // visible instead of stamping them with a type that would be false.
+  // `conceptual-lexicon.json` is named out too: a data asset, read by
+  // `scripts/assimilate-context.sh`, not a persona.
+  prompts: { dir: "prompts", index: "INDEX.jsonl", defaultStatus: "active", exclude: ["index.md", "README.md", "blog-post-dirctive-draft.md", "blog-post-playbook-draft.md", "conceptual-lexicon.json"], fmType: "Persona", csPrefix: "PRM", extensions: [".md", ".json"] },
   // .archive/briefs: the permanent record — settled briefs, reg-sync
   // maintained, resolver-read (the ADR-052 model: resolution reads the
   // archive, search never does). Search stays the work queue; the
@@ -194,9 +207,11 @@ function readIndex(indexPath: string): Entry[] {
     .filter((e): e is Entry => e !== null);
 }
 
-function listDocs(dir: string, exclude: string[] = []): string[] {
+function listDocs(dir: string, exclude: string[] = [], extensions: string[] = [".md"]): string[] {
   try {
-    return readdirSync(dir).filter((f) => f.endsWith(".md") && !exclude.includes(f)).sort();
+    return readdirSync(dir)
+      .filter((f) => extensions.some((e) => f.endsWith(e)) && !exclude.includes(f))
+      .sort();
   } catch {
     return [];
   }
@@ -208,6 +223,16 @@ function deriveDate(content: string, path: string): string {
   if (fm) return fm[1]!;
   const bold = content.match(/\*\*Date:\*\*\s*(\d{4}-\d{2}-\d{2})/);
   if (bold) return bold[1]!;
+  // JSON tiers carry their own `date` key; mtime is the last resort because
+  // it reports when the file was last touched, not when it was written.
+  if (path.endsWith(".json")) {
+    try {
+      const d = (JSON.parse(content) as { date?: unknown }).date;
+      if (typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+    } catch {
+      // not JSON — fall through to mtime
+    }
+  }
   try {
     return statSync(path).mtime.toISOString().slice(0, 10);
   } catch {
@@ -232,7 +257,16 @@ function deriveStatus(content: string, def: RegistryDef, registry: string): stri
 function deriveSummary(content: string, file: string): string {
   const h1 = content.match(/^#\s+(.+)$/m);
   if (h1) return h1[1]!.replace(/^Decision:\s*/i, "").replace(/^Brief:\s*/i, "").trim();
-  return file.replace(/\.md$/, "");
+  if (file.endsWith(".json")) {
+    try {
+      const j = JSON.parse(content) as Record<string, unknown>;
+      const s = j.summary ?? j.description ?? j.agent_name;
+      if (typeof s === "string" && s.trim()) return s.trim();
+    } catch {
+      // not JSON — fall through to the filename
+    }
+  }
+  return file.replace(/\.(md|json)$/, "");
 }
 
 // ── Frontmatter migration (the corpus pass) ────────────────────────────
@@ -254,12 +288,13 @@ function migrateCorpus(fix: boolean): MigrationResult {
   const pending: { name: string; def: RegistryDef; file: string; path: string; content: string }[] = [];
 
   for (const [name, def] of Object.entries(REGISTRIES)) {
-    for (const file of listDocs(join(ROOT, def.dir), def.exclude)) {
+    for (const file of listDocs(join(ROOT, def.dir), def.exclude, def.extensions)) {
       const path = join(ROOT, def.dir, file);
       const content = readFileSync(path, "utf8");
       const cs = docCallsign(content);
       if (cs) taken.add(cs);
-      else pending.push({ name, def, file, path, content });
+      // Only markdown takes frontmatter; a JSON doc is indexed as-is.
+      else if (file.endsWith(".md")) pending.push({ name, def, file, path, content });
     }
   }
 
@@ -283,7 +318,7 @@ function migrateCorpus(fix: boolean): MigrationResult {
   // (debriefs predate the migration; the keys land now, nothing clobbers).
   for (const [name, def] of Object.entries(REGISTRIES)) {
     const map = new Map<string, string>();
-    for (const file of listDocs(join(ROOT, def.dir), def.exclude)) {
+    for (const file of listDocs(join(ROOT, def.dir), def.exclude, def.extensions)) {
       const path = join(ROOT, def.dir, file);
       let content = readFileSync(path, "utf8");
       const pendingWrite = fix ? writes.find((w) => w.path === path) : undefined;
@@ -320,6 +355,21 @@ function migrateCorpus(fix: boolean): MigrationResult {
 
 // ── Index sync (membership + callsign lift) ────────────────────────────
 
+/** Registry metadata the doc declares about itself: `type`/`domain` from a
+ *  JSON doc's own keys. Markdown rows keep the `{}` they have always had —
+ *  frontmatter fields are the document's business, not the index's. */
+function deriveMeta(content: string, file: string): Record<string, unknown> {
+  if (!file.endsWith(".json")) return {};
+  try {
+    const j = JSON.parse(content) as Record<string, unknown>;
+    const meta: Record<string, unknown> = {};
+    for (const k of ["type", "domain"]) if (typeof j[k] === "string") meta[k] = j[k];
+    return meta;
+  } catch {
+    return {};
+  }
+}
+
 function deriveEntry(dir: string, file: string, def: RegistryDef, registry: string, callsign?: string): Entry {
   const path = join(dir, file);
   const content = readFileSync(path, "utf8");
@@ -328,7 +378,7 @@ function deriveEntry(dir: string, file: string, def: RegistryDef, registry: stri
     date: deriveDate(content, path),
     status: deriveStatus(content, def, registry),
     summary: deriveSummary(content, file),
-    meta: {},
+    meta: deriveMeta(content, file),
   };
   if (callsign) entry.callsign = callsign;
   return entry;
@@ -339,7 +389,7 @@ function syncOne(name: string, fix: boolean, csMap: Map<string, string>): { miss
   const dir = join(ROOT, def.dir);
   const indexPath = join(dir, def.index);
   const entries = readIndex(indexPath);
-  const docs = listDocs(dir, def.exclude);
+  const docs = listDocs(dir, def.exclude, def.extensions);
   const indexed = new Set(entries.map((e) => e.file));
 
   // Collision lint (ADR-025 clause 4): a callsign resolves to exactly one
