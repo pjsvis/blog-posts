@@ -28,7 +28,7 @@ check:
 # `just links -- --external` also checks third-party hosts (slower, flakier).
 # Sweep the deployed site's internal links.
 links *args:
-  @sh scripts/check-links.sh {{args}}
+  @bun scripts/check-links.ts {{args}}
 
 # Export all posts to distribution channels
 export:

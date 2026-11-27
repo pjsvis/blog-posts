@@ -14,7 +14,7 @@ A convergence of research across cognitive science, behavioral economics, and LL
 
 ## The Edinburgh Protocol: from eval to compass
 
-Our own experience tracks the trend precisely. In 2024, we developed the [Edinburgh Protocol](https://pjsvis.github.io/cool-pi-extensions/canon/edinburgh-protocol.html) — a set of core directives and a conceptual lexicon grounded in Hume's skepticism, Smith's systems thinking, and Watt's pragmatism. It started as a basic sanity gate. If a substrate couldn't maintain the Impartial Spectator — if it hallucinated, confabulated, or dropped into System 1 pattern-matching under even mild pressure — it wasn't worth tokens.
+Our own experience tracks the trend precisely. In 2024, we developed the [Edinburgh Protocol](https://pjsvis.github.io/blog-posts/edinburgh-protocol/) — a set of core directives and a conceptual lexicon grounded in Hume's skepticism, Smith's systems thinking, and Watt's pragmatism. It started as a basic sanity gate. If a substrate couldn't maintain the Impartial Spectator — if it hallucinated, confabulated, or dropped into System 1 pattern-matching under even mild pressure — it wasn't worth tokens.
 
 The Protocol grew to over 50,000 tokens as we had to spell everything out. "Here is what an Impartial Spectator means." "Here is how you check for bias." "Here is what conceptual entropy is." Substrates couldn't infer principles from context; they could only pattern-match against what they'd already been told. They were instruction manuals in conversation form.
 
@@ -84,4 +84,4 @@ Different problem, same Kahneman.
 - Chen, W.-L. et al. (2026). "Think Deep, Not Just Long: Measuring LLM Reasoning Effort via Deep-Thinking Tokens." arXiv:2602.13517.
 - Zhang, J. et al. (2025). "ALPHAONE: Reasoning Models Thinking Slow and Fast at Test Time." EMNLP 2025.
 - Anonymous (2026). "Reasoning on a Spectrum: Aligning LLMs to System 1 and System 2 Thinking." ICLR 2026 under review.
-- [The Edinburgh Protocol](https://pjsvis.github.io/cool-pi-extensions/canon/edinburgh-protocol.html) — canonical reference
+- [The Edinburgh Protocol](https://pjsvis.github.io/blog-posts/edinburgh-protocol/) — canonical reference

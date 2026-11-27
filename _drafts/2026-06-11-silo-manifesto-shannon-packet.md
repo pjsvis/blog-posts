@@ -141,7 +141,7 @@ The first session feels like overhead. By the fifth, you won't recall how you wo
 
 ## Narrativised Bibliography
 
-**The Edinburgh Protocol** — [`canon/edinburgh-protocol.md`][edinburgh]
+**The Edinburgh Protocol** — [`https://pjsvis.github.io/blog-posts/edinburgh-protocol/`][edinburgh]
 Operational identity framework. Hume / Smith / Watt as agent pillars. Captures the philosophical substrate without which the brief/debrief cycle collapses into plausible-but-wrong output.
 
 **td task manager** — [`canon/td-playbook.md` and supporting scripts`][td]
@@ -160,7 +160,7 @@ The lighter complement to this manifesto. Why methodology exists at all before t
 
 ## Links
 
-[edinburgh]: canon/edinburgh-protocol.md
+[edinburgh]: https://pjsvis.github.io/blog-posts/edinburgh-protocol/
 [td]: playbooks/td-playbook.md
 [silo]: playbooks/silo-playbook.md
 [harness]: _posts/2026-06-13-the-harness-harness.md

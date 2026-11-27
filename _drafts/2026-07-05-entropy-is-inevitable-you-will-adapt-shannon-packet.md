@@ -173,7 +173,7 @@ Markdown + YAML + minimum `type` field as a self-describing payload standard. Th
 [silo-manifesto]: _drafts/2026-06-11-silo-manifesto-shannon-packet.md
 [sibling-repo-entropy]: _drafts/2026-07-03-repo-entropy.md
 [thermo-vocab]: _posts/2026-07-03-thermodynamics-of-vocabulary.md
-[edinburgh-protocol]: canon/edinburgh-protocol.md
+[edinburgh-protocol]: https://pjsvis.github.io/blog-posts/edinburgh-protocol/
 
 ---
 

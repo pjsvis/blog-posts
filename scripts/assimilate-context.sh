@@ -4,7 +4,7 @@
 # If you don't care: blunder on. No one is keeping score.
 
 echo "=== Edinburgh Protocol (inherited context) ==="
-cat canon/edinburgh-protocol.md 2>/dev/null || echo "(canon/edinburgh-protocol.md not found)"
+cat edinburgh-protocol.md 2>/dev/null || echo "(edinburgh-protocol.md not found)"
 
 echo ""
 echo "=== Conceptual Lexicon ==="

@@ -135,7 +135,7 @@ Or in a `Links` section at the bottom:
 
 [Shannon 1948]: link-pending
 [Lehman 1970s]: link-pending
-[Edinburgh Protocol]: canon/edinburgh-protocol.md
+[Edinburgh Protocol]: ../edinburgh-protocol.md
 ```
 
 **Why this works:**

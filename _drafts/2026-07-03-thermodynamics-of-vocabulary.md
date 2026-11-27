@@ -107,4 +107,4 @@ Scottish mechanical engineer. Took the Newcomen steam engine — a coal-hungry a
 [shannon-1948]: https://ia803209.us.archive.org/27/items/bstj27-3-379/bstj27-3-379_text.pdf
 [lehman-laws]: https://gwern.net/doc/cs/1996-lehman.pdf
 [evans-ddd]: https://fabiofumarola.github.io/nosql/readingMaterial/Evans03.pdf
-[edinburgh-protocol]: canon/edinburgh-protocol.md
+[edinburgh-protocol]: https://pjsvis.github.io/blog-posts/edinburgh-protocol/
