@@ -25,6 +25,12 @@ collections:
     permalink: /drafts/:name/
 
 # Build exclusions
+#
+# Everything not listed here is copied to the site and served. Internal
+# compartments therefore have to be named: `docs/` holds captured third-party
+# material (articles, papers) that we have no right to republish, and the rest
+# is working apparatus rather than published work. Only `_posts/` is ours to
+# publish. See `docs/README.md` and `decisions/adr-008`.
 exclude:
   - Gemfile
   - Gemfile.lock
@@ -34,6 +40,18 @@ exclude:
   - briefs/
   - debriefs/
   - decisions/
+  - playbooks/
+  - docs/
+  - sleeves/
+  - canon/
+  - nodes/
+  - agent/
+  - msgs/
+  - visitors/
+  - drydock/
+  - tests/
+  - flox.toml
+  - justfile
 
 # Defaults
 defaults:
