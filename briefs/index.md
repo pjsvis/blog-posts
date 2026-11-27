@@ -27,6 +27,9 @@ Generated from the registry by `reg-sync --fix`; hand-edits are overwritten.
 | 2026-07-07 | BRF-CLAUDE-SHANNON | open | Brief: The Shannon Signature & Editorial Architecture | 2026-07-07-brief-claude-shannon-post-style.md |
 | 2026-07-07 | BRF-ENTROPY-CIRCUIT | open | Propose tightening the entropy essay lineage prose into a closed-loop circuit (message, channel, signal, receiver, tripwire checksum); locate entropy-injection and selection-pressure points. Approach B: tighten, not append. | 2026-07-07-brief-entropy-circuit-proposal.md |
 | 2026-07-07 | BRF-REPO-THERMOSTAT | open | Blog-form framing of the operational repo as thermostat-grade homeostatic loop, not CNS. Entropy as homeostatic variable optimised not minimised. Functional not phenomenal mapping. Sibling to POB book-length brief. | 2026-07-07-brief-repo-as-thermostat.md |
+| 2026-07-05 | BRF-OKF-VS | open | Beyond OKF — What Makes a Repository Operational for AI Agents | 2026-07-05-brief-okf-vs-operational-repositories.md |
+| 2026-07-04 | BRF-JUSTFILE-COMMUNICATION | open | The Justfile as Human-Agent Communication Protocol | 2026-07-04-brief-justfile-as-communication-protocol.md |
+| 2026-07-04 | BRF-PATRIARCHY-COMMUNISM | open | Patriarchy and Communism — Who Controls the Womb? | 2026-07-04-brief-patriarchy-communism-link.md |
 | 2026-07-01 | BRF-ACTION-PLAN | open | Action Plan — July 2026 | 2026-07-01-action-plan.md |
 | 2026-07-01 | BRF-DEPLOYMENT-PLAN | open | Deployment Plan — July 2026 | 2026-07-01-deployment-plan.md |
 | 2026-06-13 | BRF-BLINDINGLY-FUCKING | open | Blindingly fucking obvious | 2026-06-13-blindingly-fucking-obvious.md |
