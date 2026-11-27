@@ -1,6 +1,6 @@
 ---
 type: ADR
-callsign: ADR-ADR-001
+callsign: ADR-001
 ---
 
 # ADR-001: Post Front-Matter Schema

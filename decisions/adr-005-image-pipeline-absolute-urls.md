@@ -1,6 +1,6 @@
 ---
 type: ADR
-callsign: ADR-ADR-005
+callsign: ADR-005
 ---
 
 # Decision: Image Pipeline — Absolute URLs Over Path Rewriting

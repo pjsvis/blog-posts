@@ -1,6 +1,6 @@
 ---
 type: ADR
-callsign: ADR-ADR-004
+callsign: ADR-004
 ---
 
 # ADR-004: Stable Post Filenames — URL Stability After Publish

@@ -1,6 +1,6 @@
 ---
 type: ADR
-callsign: ADR-ADR-002
+callsign: ADR-002
 ---
 
 # ADR-002: Two-Mode Silo Agent Architecture
