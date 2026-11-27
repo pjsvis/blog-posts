@@ -97,6 +97,11 @@ The body should be the TL;DR, articulated. Same content, expanded. Different reg
 - No throat-clearing introductions — start from the first sentence
 - No padding — every paragraph either advances the argument or provides evidence
 - Use diagrams only where they communicate faster than text (ASCII is fine when it earns its place)
+  - A diagram must fit the widest canvas we give it. If it doesn't, it isn't a diagram: convert it
+    to a table or a list, or cut it. Horizontal scrolling destroys the only relationship a diagram
+    carries — both ends of a line seen at once — so a diagram that needs scrolling has already
+    failed. The bound is that property, not a character count: past the canvas, the alignment it
+    was drawn to show cannot be read.
 - James Watt test applies to every sentence: is this earning its place?
 
 ### Step 4: Write the Narrativised Bibliography

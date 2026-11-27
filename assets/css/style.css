@@ -2,10 +2,19 @@
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.6;
-  max-width: 720px;
+  /* The canvas, not the measure: a diagram or a table is not prose, and it has
+     no ideal line length. It gets the width it needs; the prose below is what
+     carries the measure. */
+  max-width: 900px;
   margin: 0 auto;
   padding: 2rem 1rem;
   color: #333;
+}
+
+/* The measure. ~68 characters is what the eye tracks without losing the line,
+   and it is the reason prose is narrower than the page it sits on. */
+p, ul, ol, dl, blockquote {
+  max-width: 68ch;
 }
 
 a { color: #0066cc; }
@@ -51,16 +60,40 @@ footer {
   font-size: 0.85rem;
 }
 
-/* Code blocks */
+/* Code blocks
+ *
+ * A diagram's alignment is its information, so it is never wrapped: 0.8rem on
+ * the full 900px canvas fits ~107 monospace characters, up from ~79 when code
+ * was 0.9rem inside a 720px measure. Past that it scrolls — and says so. */
 pre, code {
   background: #f5f5f5;
   border-radius: 4px;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
+  /* An explicit stack, because the browser default varies by platform and the
+     advance width is what makes a diagram's columns line up. */
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
-pre { padding: 1rem; overflow-x: auto; }
+pre {
+  padding: 1rem;
+  overflow-x: auto;
+  max-width: 100%;
+  /* macOS hides overlay scrollbars until they are used, so an over-wide block
+     looks truncated rather than scrollable. The outer layers cover the shadow
+     at the ends; the inner ones scroll with the content, so the shadow appears
+     only while there is more to see. */
+  background-image:
+    linear-gradient(to right, #f5f5f5 40%, rgba(245, 245, 245, 0)),
+    linear-gradient(to right, #f5f5f5 40%, rgba(245, 245, 245, 0)),
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.12), transparent),
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.12), transparent);
+  background-position: 0 0, 0 0, 0 0, 100% 0;
+  background-repeat: no-repeat;
+  background-size: 3rem 100%, 1.5rem 100%, 1.5rem 100%, 1.5rem 100%;
+  background-attachment: local, local, scroll, scroll;
+}
 code { padding: 0.1rem 0.3rem; }
-pre code { padding: 0; background: none; }
+pre code { padding: 0; background: none; font-size: inherit; }
 
 /* Headings */
 h1, h2, h3, h4 { margin-top: 2rem; }
@@ -81,7 +114,9 @@ blockquote {
 table {
   border-collapse: collapse;
   width: 100%;
+  max-width: 100%;
   margin: 1rem 0;
+  font-size: 0.9rem;
 }
 th, td {
   border: 1px solid #ddd;
