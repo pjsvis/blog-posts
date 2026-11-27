@@ -5,4 +5,5 @@
 {"file":"adr-005-image-pipeline-absolute-urls.md","date":"2026-06-03","status":"Proposed","summary":"Decision: Image Pipeline — Absolute URLs Over Path Rewriting","meta":{},"callsign":"ADR-ADR-005"}
 {"file":"adr-006-spacex-snp-500-analysis.md","date":"2026-06-05","status":"Proposed","summary":"Decision: SpaceX S&P 500 Index Exclusion — Systems Integrity vs. Scale Pressure","meta":{},"callsign":"ADR-ADR-006"}
 {"file":"adr-007-css-isolation-pattern.md","date":"2026-07-17","status":"Proposed","summary":"adr-007: CSS isolation pattern — total isolation apart from custom properties","meta":{},"callsign":"ADR-ADR-007"}
+{"file":"adr-008-sleeves-not-prompts.md","date":"2026-11-27","status":"Accepted","summary":"adr-008: The agent tier is named for the fit, not the transport — `sleeves/`, not `prompts/`","meta":{},"callsign":"ADR-ADR-008"}
 {"file":"discussion-ai-assisted-writing-pipeline-2026-09-02.md","date":"2026-09-02","status":"Proposed","summary":"Discussion: AI-Assisted Writing — Marble, Two Panels, and Reversing the Pipeline","meta":{},"callsign":"ADR-DISCUSSION-AI"}

@@ -11,7 +11,7 @@ echo "=== Conceptual Lexicon ==="
 LEXICON=$(python3 -c "
 import json
 try:
-    d = json.load(open('prompts/conceptual-lexicon.json'))
+    d = json.load(open('sleeves/conceptual-lexicon.json'))
     terms = d.get('lexicon', [])
     print('Terms:', len(terms))
     for x in terms:

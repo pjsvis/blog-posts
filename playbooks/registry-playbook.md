@@ -13,7 +13,7 @@ No directory should be a black box where only the author knows what's there and 
 
 **The boundary: a registry is a record of obligations.** That is why every tier below carries a `status` value — briefs get finished, decisions get superseded, playbooks go canonical. Nothing is owed to a bin of inert material: `docs/` holds inbound captures whose metadata is already on the file, so it is listed by `ls` and declared in `SILO_MANIFEST.md`, not indexed. Ask of a new folder: *does anything in it have a state?* If not, it is a bin, and an index over a bin is a maintenance cost with no gate behind it.
 
-**Nothing hand-maintained sits beside an index.** A second table of the same rows is a parallel store, and the copy is always the one nobody checks — `prompts/README.md` carried one until 2026-11-27. The index is the listing; `index.md` is its rendered export.
+**Nothing hand-maintained sits beside an index.** A second table of the same rows is a parallel store, and the copy is always the one nobody checks — `sleeves/README.md` carried one until 2026-11-27. The index is the listing; `index.md` is its rendered export.
 
 ## Unified Schema
 
@@ -39,7 +39,7 @@ All registries use the same JSONL structure — one line per document, one field
 | **debriefs** | `debriefs/INDEX.jsonl` | `done` | `adr`, `platforms` |
 | **decisions** | `decisions/INDEX.jsonl` | `Proposed`, `Accepted`, `Superseded` | `supersedes`, `superseded_by` |
 | **playbooks** | `playbooks/REGISTRY.jsonl` | `canonical`, `project` | `source` |
-| **prompts** | `prompts/INDEX.jsonl` | `active` | `type`, `domain` |
+| **sleeves** | `sleeves/INDEX.jsonl` | `active`, `draft` | `type`, `domain` |
 
 ---
 
@@ -89,7 +89,7 @@ bun scripts/reg-list.ts briefs
 bun scripts/reg-list.ts debriefs
 bun scripts/reg-list.ts decisions
 bun scripts/reg-list.ts playbooks
-bun scripts/reg-list.ts prompts
+bun scripts/reg-list.ts sleeves
 ```
 
 ---
@@ -116,7 +116,7 @@ bun scripts/reg-list.ts prompts
 | debriefs | `done` |
 | decisions | `Proposed`, `Accepted`, `Superseded` |
 | playbooks | `canonical`, `project` |
-| prompts | `active` |
+| sleeves | `active`, `draft` |
 
 ### No parallel stores
 
@@ -133,7 +133,7 @@ just reg-briefs     # list briefs registry
 just reg-debriefs   # list debriefs registry
 just reg-decisions  # list decisions registry
 just reg-playbooks  # list playbooks registry
-just reg-prompts    # list prompts registry
+just reg-sleeves    # list sleeves registry
 ```
 
 `just check` includes `bun scripts/reg-sync.ts --all`.

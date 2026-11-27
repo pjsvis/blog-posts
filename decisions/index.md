@@ -9,6 +9,7 @@ Generated from the registry by `reg-sync --fix`; hand-edits are overwritten.
 
 | Date | Callsign | Status | Document | File |
 |---|---|---|---|---|
+| 2026-11-27 | ADR-ADR-008 | Accepted | adr-008: The agent tier is named for the fit, not the transport — `sleeves/`, not `prompts/` | adr-008-sleeves-not-prompts.md |
 | 2026-09-02 | ADR-DISCUSSION-AI | Proposed | Discussion: AI-Assisted Writing — Marble, Two Panels, and Reversing the Pipeline | discussion-ai-assisted-writing-pipeline-2026-09-02.md |
 | 2026-07-17 | ADR-ADR-007 | Proposed | adr-007: CSS isolation pattern — total isolation apart from custom properties | adr-007-css-isolation-pattern.md |
 | 2026-06-05 | ADR-ADR-006 | Proposed | Decision: SpaceX S&P 500 Index Exclusion — Systems Integrity vs. Scale Pressure | adr-006-spacex-snp-500-analysis.md |

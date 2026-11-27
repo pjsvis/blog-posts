@@ -1,3 +1,11 @@
+---
+callsign: SLV-BLOG-POST
+type: directive
+status: draft
+date: 2026-06-13
+summary: "Draft: Edinburgh Protocol Appendix Delta — crumb filter taxonomy A–D, deterrent profiles"
+---
+
 ## The Edinburgh Protocol: Appendix Delta (The Crumb Filter)
 
 ### The Deterrent Profile Template

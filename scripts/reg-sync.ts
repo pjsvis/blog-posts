@@ -49,14 +49,13 @@ export const REGISTRIES: Record<string, RegistryDef> = {
   debriefs: { dir: "debriefs", index: "INDEX.jsonl", defaultStatus: "done", exclude: ["index.md", "README.md"], fmType: "Debrief", csPrefix: "DBF" },
   decisions: { dir: "decisions", index: "INDEX.jsonl", defaultStatus: "Proposed", exclude: ["TEMPLATE.md", "index.md", "README.md"], fmType: "ADR", csPrefix: "ADR" },
   playbooks: { dir: "playbooks", index: "REGISTRY.jsonl", defaultStatus: "canonical", exclude: ["index.md", "README.md"], fmType: "Playbook", csPrefix: "PLY" },
-  // prompts: the persona tier. Its index dates to 2026-05-26 and reg-sync
-  // never read it, so it could drift unobserved — a registry no gate spans.
-  // The two `*-draft.md` files are named out: drafts of agent directives,
-  // not personas, pending a disposition. Naming them keeps the decision
-  // visible instead of stamping them with a type that would be false.
-  // `conceptual-lexicon.json` is named out too: a data asset, read by
-  // `scripts/assimilate-context.sh`, not a persona.
-  prompts: { dir: "prompts", index: "INDEX.jsonl", defaultStatus: "active", exclude: ["index.md", "README.md", "blog-post-dirctive-draft.md", "blog-post-playbook-draft.md", "conceptual-lexicon.json"], fmType: "Persona", csPrefix: "PRM", extensions: [".md", ".json"] },
+  // sleeves: the constraint tier — fits worn by the agent while it works,
+  // as distinct from the tiers that govern the work itself. Renamed from
+  // `prompts/` on 2026-11-27: "prompt" names the transport, and the
+  // transport is the least stable part of the thing (see sleeves/README.md).
+  // `conceptual-lexicon.json` is named out: a data asset read by
+  // `scripts/assimilate-context.sh`, not a sleeve.
+  sleeves: { dir: "sleeves", index: "INDEX.jsonl", defaultStatus: "active", exclude: ["index.md", "README.md", "conceptual-lexicon.json"], fmType: "Sleeve", csPrefix: "SLV", extensions: [".md", ".json"] },
   // .archive/briefs: the permanent record — settled briefs, reg-sync
   // maintained, resolver-read (the ADR-052 model: resolution reads the
   // archive, search never does). Search stays the work queue; the
@@ -251,10 +250,20 @@ function deriveStatus(content: string, def: RegistryDef, registry: string): stri
     if (m) return m[1]![0].toUpperCase() + m[1]!.slice(1).toLowerCase();
     return def.defaultStatus;
   }
+  // Tiers whose vocabulary is wider than one value: a doc that declares its
+  // own `status:` is believed, because "draft" is a real state and a default
+  // of "active" would make every unpublished fit look deployed.
+  const declared = content.match(/^status:\s*([a-z_]+)\s*$/m);
+  if (declared) return declared[1]!;
   return def.defaultStatus;
 }
 
 function deriveSummary(content: string, file: string): string {
+  // A doc that declares its own summary is believed: a filename is not a
+  // description, and the first heading may be a title rather than a claim.
+  const { fm } = splitFrontmatter(content);
+  const declared = fm ? fmValue(fm, "summary") : null;
+  if (declared) return declared;
   const h1 = content.match(/^#\s+(.+)$/m);
   if (h1) return h1[1]!.replace(/^Decision:\s*/i, "").replace(/^Brief:\s*/i, "").trim();
   if (file.endsWith(".json")) {

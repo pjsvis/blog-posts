@@ -82,7 +82,7 @@ reg-sync-fix:
   bun scripts/reg-sync.ts --all --fix
 
 reg-list:
-  @echo "Available: briefs | debriefs | decisions | playbooks | prompts"
+  @echo "Available: briefs | debriefs | decisions | playbooks | sleeves"
   @echo "Usage: bun scripts/reg-list.ts <registry>"
 
 reg-briefs:
@@ -97,8 +97,8 @@ reg-decisions:
 reg-playbooks:
   bun scripts/reg-list.ts playbooks
 
-reg-prompts:
-  bun scripts/reg-list.ts prompts
+reg-sleeves:
+  bun scripts/reg-list.ts sleeves
 
 # How to use the just system
 help:
@@ -124,7 +124,7 @@ help:
   @echo "  just reg-debriefs    — list debriefs"
   @echo "  just reg-decisions   — list decisions"
   @echo "  just reg-playbooks   — list playbooks"
-  @echo "  just reg-prompts     — list prompts"
+  @echo "  just reg-sleeves     — list sleeves"
   @echo ""
   @echo "  RTK (context compression):"
   @echo "  just gst             — compressed git status (safe, always)"

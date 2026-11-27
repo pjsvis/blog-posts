@@ -1,3 +1,11 @@
+---
+callsign: SLV-BLOG-POST-2
+type: directive
+status: draft
+date: 2026-06-13
+summary: "Draft: inverted-persistence directive — sausage roll analogy, phoneme cheat sheet, exceptions clause"
+---
+
 ## Operational Directive: The Inverted Persistence Heuristic
 
 ### Bounded Scope
