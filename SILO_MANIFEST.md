@@ -70,6 +70,7 @@ just info
 | Registry sync | `playbooks/registry-playbook.md` | Run `reg-sync --all` after adding briefs/debriefs/decisions |
 | Barnacle removal | `playbooks/barnacle-playbook.md` | Scan for tradingagents carry-over, wrong paths, broken refs |
 | Pre-commit gate | `just check` | Front-matter validation + registry sync must pass |
+| Link check | `just links` | Post-deploy sweep of the live site's internal links; a static build cannot resolve `post.url` against `baseurl`, so this fault exists only after a deploy |
 
 ---
 

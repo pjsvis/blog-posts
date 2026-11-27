@@ -23,6 +23,13 @@ check:
   @bun scripts/reg-sync.ts --all
   @echo "Check complete."
 
+# Needs the live site, so it is not part of `check`: a static build cannot
+# resolve post.url against baseurl, and the fault only exists after a deploy.
+# `just links -- --external` also checks third-party hosts (slower, flakier).
+# Sweep the deployed site's internal links.
+links *args:
+  @sh scripts/check-links.sh {{args}}
+
 # Export all posts to distribution channels
 export:
   bun scripts/export-all.ts
@@ -109,6 +116,7 @@ help:
   @echo "  Entry points:"
   @echo "  just orient    — current state: branch, status, post count"
   @echo "  just check     — pre-commit validation: front-matter + registry sync"
+  @echo "  just links     — post-deploy: sweep the live site's internal links"
   @echo "  just help      — this guide"
   @echo "  just info      — project rationale and key constraints"
   @echo ""
