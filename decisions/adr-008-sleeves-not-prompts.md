@@ -1,6 +1,6 @@
 ---
 type: ADR
-callsign: ADR-ADR-008
+callsign: ADR-008
 ---
 
 # adr-008: The agent tier is named for the fit, not the transport — `sleeves/`, not `prompts/`

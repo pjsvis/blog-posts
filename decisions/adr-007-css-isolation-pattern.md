@@ -1,6 +1,6 @@
 ---
 type: ADR
-callsign: ADR-ADR-007
+callsign: ADR-007
 ---
 
 # adr-007: CSS isolation pattern — total isolation apart from custom properties

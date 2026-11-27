@@ -136,16 +136,24 @@ const STOPWORDS = new Set(
  *  (silo-mnemonics: run once per document, never re-derived.) Pure. */
 export function bootstrapCallsign(file: string, prefix: string): string {
   let stem = file.replace(/\.md$/, "").replace(/^\d{4}-\d{2}-\d{2}-/, "");
+  // A filename that already carries its tier's prefix (`adr-008-…`) must not
+  // have the prefix prepended twice — `ADR-ADR-008` is the prefix arguing with
+  // itself, and a mnemonic that stutters is not shorter than the filename.
+  const own = new RegExp(`^${prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-`, "i");
+  if (own.test(stem)) stem = stem.replace(own, "");
   const seq = stem.match(/^(\d+)-/);
-  if (seq) stem = stem.slice(seq[0].length);
+  if (seq) {
+    // A numbered document takes its number as the mnemonic: ADRs are known by
+    // sequence, and tokens from the slug would bury the one that resolves.
+    return `${prefix}-${String(Number(seq[1])).padStart(3, "0")}`;
+  }
   stem = stem.replace(/^(brief|decision|debrief)-/, "");
   const tokens = stem
     .split("-")
     .filter((t) => t.length > 0 && !STOPWORDS.has(t))
     .slice(0, 2)
     .map((t) => t.toUpperCase());
-  const base = tokens.length > 0 ? [prefix, ...tokens].join("-") : `${prefix}-DOC`;
-  return seq ? `${base}-${String(Number(seq[1])).padStart(3, "0")}` : base;
+  return tokens.length > 0 ? [prefix, ...tokens].join("-") : `${prefix}-DOC`;
 }
 
 /** Assign a fresh callsign avoiding the taken set: base, then -2, -3, …
