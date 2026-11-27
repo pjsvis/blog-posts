@@ -183,7 +183,7 @@ The value is not the deletion. It is the substitution: the sentence ends up eith
 
 A test with no stop condition is how a style guide becomes a barnacle: the rule outlives the reason, and starts deleting the right answer.
 
-**Prior art, and three refusals.** The nine sentence openers catalogued in *The 9 Worst Ways to Begin a Sentence, According to a Professional Editor* (Maria Cassano, 2026-11-21) are the examples behind tests 1 and 2. Three of its rules are refused here, each on its control:
+**Prior art, and three refusals.** The nine sentence openers catalogued in *The 9 Worst Ways to Begin a Sentence, According to a Professional Editor* (Maria Cassano, 2026-11-21; captured at `docs/2026-11-27-cassano-worst-sentence-openers.md`) are the examples behind tests 1 and 2. Three of its rules are refused here, each on its control:
 
 - **"Drop It was…"** — cannot tell an anaphoric "it" from a dummy one. *Consistency is not aesthetic. It is structural.* is the house's best move, not its error.
 - **"Drop There was/were…"** — a negative existential asserts an absence, and the "dummy" subject is doing the work. *There is no thermodynamic fairy* has no subject to lead with; the repair is worse than the fault.
