@@ -9,6 +9,7 @@ Generated from the registry by `reg-sync --fix`; hand-edits are overwritten.
 
 | Date | Callsign | Status | Document | File |
 |---|---|---|---|---|
+| 2026-11-27 | BRF-HOSTILE-DECODER | open | A Hostile Decoder Inverts the Entropy Preference | brief-hostile-decoder-2026-11-27.md |
 | 2026-09-02 | BRF-AI-PSYCHOSIS | in_progress | AI-Psychosis (and Fiction-Psychosis) | brief-ai-psychosis-2026-09-02.md |
 | 2026-08-16 | BRF-VONNEGUT-RULES | open | Cross-validate the Shannon Packet against three schemas: Vonnegut (primary-verified), hard-boiled (house), Orwell (tiebreaker) | 2026-08-16-vonnegut-rules.md |
 | 2026-08-08 | BRF-SHANNON-PACKET | open | Brief: Shannon Packet — Consistency, Not Veracity | 2026-08-08-brief-shannon-packet-consistency-gate.md |
