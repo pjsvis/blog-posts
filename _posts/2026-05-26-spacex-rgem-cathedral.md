@@ -15,7 +15,7 @@ series_order: 3
 
 # Targeted Gravity: The Practical Intervention for Mars Transit
 
-[Part 1](/blog-posts/2026/05/26/spacex-s1-perky-pat-layout/) outlined the physiological constraint. [Part 2](/blog-posts/2026/05/26/spacex-borg-crucible-janeway/) examined the incentive structures that have kept it secondary. This post turns to architecture.
+[Part 1](/blog-posts/posts/2026-05-26-spacex-s1-perky-pat-layout/) outlined the physiological constraint. [Part 2](/blog-posts/posts/2026-05-26-spacex-borg-crucible-janeway/) examined the incentive structures that have kept it secondary. This post turns to architecture.
 
 The intervention does not require rotating the entire habitat. It requires delivering meaningful mechanical loading during the body's primary repair window — sleep — while exploiting zero-g for the remaining 16 hours. Starship's payload capacity makes this feasible.
 
@@ -71,7 +71,7 @@ Subsequent posts will explore daily life inside such a habitat and the broader z
 The design remains testable: what assumptions remain in the current sketch? What mass savings or failure modes have been overlooked? The engineering conversation begins where the prescription ends.
 
 **Further Reading**
-- **[Post 0: Zero-G Engineering Explainer](/blog-posts/2026/05/26-zero-g-explainer/)** — Tensegrity on Earth and zero-g reframe.
+- **[Post 0: Zero-G Engineering Explainer](/blog-posts/posts/2026-05-26-zero-g-explainer/)** — Tensegrity on Earth and zero-g reframe.
 - **Bio-Tensegrity Explainer (Post 5)** — Biological foundation.
 
 *This is Post 3 of the series.*

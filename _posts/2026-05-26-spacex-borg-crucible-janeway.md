@@ -15,7 +15,7 @@ series_order: 2
 
 # Why the Biological Deficit Persists: Incentives and Mission Architecture
 
-[Part 1](/blog-posts/2026/05/26/spacex-s1-perky-pat-layout/) established that prolonged microgravity during a Mars transit represents a structural constraint on human performance, not merely an operational risk. The S-1 acknowledges hazards but treats physiology as something to be managed rather than engineered out of the critical path. This post examines *why* this gap has endured despite the company's engineering capability and capital resources.
+[Part 1](/blog-posts/posts/2026-05-26-spacex-s1-perky-pat-layout/) established that prolonged microgravity during a Mars transit represents a structural constraint on human performance, not merely an operational risk. The S-1 acknowledges hazards but treats physiology as something to be managed rather than engineered out of the critical path. This post examines *why* this gap has endured despite the company's engineering capability and capital resources.
 
 The answer lies in incentive structures, not individual intent.
 
@@ -66,10 +66,10 @@ Subsequent posts move from diagnosis to prescription. We will examine concrete a
 
 The reframe is straightforward: what assumptions are we carrying? What does first-principles design actually require once mass is treated as the primary currency? The answers sit in the architecture that follows.
 
-Starship economics makes targeted gravity solutions tractable. As **[Post 0](/blog-posts/2026/05/26-zero-g-explainer/)** and the **Bio-Tensegrity Explainer (Post 5)** detail, the body is a tensegrity system that responds well to precise loading rather than constant simulation of 1g.
+Starship economics makes targeted gravity solutions tractable. As **[Post 0](/blog-posts/posts/2026-05-26-zero-g-explainer/)** and the **Bio-Tensegrity Explainer (Post 5)** detail, the body is a tensegrity system that responds well to precise loading rather than constant simulation of 1g.
 
 **Further Reading**
-- **[Post 0: Zero-G Engineering Explainer](/blog-posts/2026/05/26-zero-g-explainer/)** — Core mindset and mass accounting.
+- **[Post 0: Zero-G Engineering Explainer](/blog-posts/posts/2026-05-26-zero-g-explainer/)** — Core mindset and mass accounting.
 - **Bio-Tensegrity Explainer (Post 5)** — Why targeted loading aligns with biology.
 
 *This is Post 2 of the series. Later entries explore practical zero-g native solutions grounded in tensegrity and targeted gravitational loading.*

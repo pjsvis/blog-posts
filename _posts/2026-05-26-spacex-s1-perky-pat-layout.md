@@ -59,10 +59,10 @@ You can invoke this persona with any capable AI. Ask it to review designs, daily
 
 The goal is not to fault the map-makers. It is to improve the territory—better steam engines, clearer contracts, more functional colonists. That is the Scottish Enlightenment method applied to the Earth-Mars corridor.
 
-As explored in **[Post 0: Zero-G Engineering Explainer](/blog-posts/2026/05/26-zero-g-explainer/)** — "The Floor Is Optional" — and the companion **[Bio-Tensegrity Explainer (Post 5)](/blog-posts/2026/05/26-biotensegrity-explainer/)**, the body is a tensegrity system whose fascial network loses gravitational calibration in zero-g. Targeted loading, especially during sleep, is the high-leverage response.
+As explored in **[Post 0: Zero-G Engineering Explainer](/blog-posts/posts/2026-05-26-zero-g-explainer/)** — "The Floor Is Optional" — and the companion **[Bio-Tensegrity Explainer (Post 5)](/blog-posts/posts/2026-05-26-biotensegrity-explainer/)**, the body is a tensegrity system whose fascial network loses gravitational calibration in zero-g. Targeted loading, especially during sleep, is the high-leverage response.
 
 **Further Reading**
-- **[Post 0: Zero-G Engineering Explainer](/blog-posts/2026/05/26-zero-g-explainer/)** — Foundational reframe.
+- **[Post 0: Zero-G Engineering Explainer](/blog-posts/posts/2026-05-26-zero-g-explainer/)** — Foundational reframe.
 - **Bio-Tensegrity Explainer (Post 5)** — Evolutionary and mechanical basis.
 
 *This is Post 1 of the series.
